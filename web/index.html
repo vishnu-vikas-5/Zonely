@@ -6,8 +6,8 @@
   <title>Workspace Presets — one hotkey, the right Mac setup</title>
   <meta name="description" content="Workspace Presets is a macOS menu bar app. Press one hotkey, pick Coding, Study or Meetings, and your apps open, snap into place and the right Focus mode turns on.">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
-  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta property="og:title" content="Workspace Presets for Mac">
   <meta property="og:description" content="One hotkey: apps open, windows snap into place, Focus turns on.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -49,7 +49,7 @@
     <section class="hero" id="top">
       <div class="container hero-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Free menu bar app for macOS 13+</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span>Free menu bar app for macOS 13+</p>
           <h1>One hotkey.<br><span class="grad">Your whole workspace.</span></h1>
           <p class="lead">
             Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>, pick <strong>Coding</strong>, <strong>Study</strong> or
@@ -72,7 +72,6 @@
             <div class="picker-row"><span class="num">2</span><span class="pname">Study</span><span class="psub">Notes, Safari · Reading</span></div>
             <div class="picker-row"><span class="num">3</span><span class="pname">Meetings</span><span class="psub">Zoom, Notes · Do Not Disturb</span></div>
           </div>
-          <div class="glow"></div>
         </div>
       </div>
     </section>
@@ -80,6 +79,7 @@
     <!-- Features -->
     <section class="features" id="features" aria-labelledby="features-title">
       <div class="container">
+        <span class="section-label">Features</span>
         <h2 id="features-title" class="section-title">Three things, in one keypress</h2>
         <p class="section-sub">Every preset is a short list: which apps, where their windows go, and which Focus to use.</p>
         <div class="feature-grid">
@@ -87,6 +87,7 @@
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
             </div>
+            <span class="feature-num">01</span>
             <h3>Launches your apps</h3>
             <p>Opens every app in the preset, or reuses it if it's already running. Add fallbacks, like Xcode when VS Code isn't installed.</p>
           </article>
@@ -94,6 +95,7 @@
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M10 4v16M10 12h11.5"/></svg>
             </div>
+            <span class="feature-num">02</span>
             <h3>Snaps windows into place</h3>
             <p>Left or right half, thirds, two thirds or full screen, on whichever display your pointer is on. Built on the macOS Accessibility API.</p>
           </article>
@@ -101,6 +103,7 @@
             <div class="feature-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
             </div>
+            <span class="feature-num">03</span>
             <h3>Turns on the right Focus</h3>
             <p>Work for coding, Reading for study, Do Not Disturb for meetings. Each preset runs a Shortcut, so any Focus mode you have works.</p>
           </article>
@@ -111,6 +114,7 @@
     <!-- Demo -->
     <section class="demo" id="demo" aria-labelledby="demo-title">
       <div class="container">
+        <span class="section-label">Demo</span>
         <h2 id="demo-title" class="section-title">Try it here</h2>
         <p class="section-sub">Pick a preset, or press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>, and watch the desktop rearrange.</p>
 
@@ -144,7 +148,9 @@
     <!-- FAQ -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
       <div class="container narrow">
-        <h2 id="faq-title" class="section-title">FAQ</h2>
+        <span class="section-label">FAQ</span>
+        <h2 id="faq-title" class="section-title">Questions, answered</h2>
+        <div class="faq-list">
         <details>
           <summary>Which macOS versions does it support?</summary>
           <p>macOS 13 Ventura and later, on Apple silicon and Intel Macs.</p>
@@ -169,6 +175,7 @@
           <summary>Is it free?</summary>
           <p>Yes, and the source code is on <a href="https://github.com/vishnu-vikas-5/workspace-presets">GitHub</a>.</p>
         </details>
+        </div>
       </div>
     </section>
 
