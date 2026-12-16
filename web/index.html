@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workspace Presets — one hotkey, the right Mac setup</title>
+  <meta name="description" content="Workspace Presets is a macOS menu bar app. Press one hotkey, pick Coding, Study or Meetings, and your apps open, snap into place and the right Focus mode turns on.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f7f7fb" media="(prefers-color-scheme: light)">
+  <meta property="og:title" content="Workspace Presets for Mac">
+  <meta property="og:description" content="One hotkey: apps open, windows snap into place, Focus turns on.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Apply the saved theme before first paint to avoid a flash.
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Workspace Presets home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Workspace Presets</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/vishnu-vikas-5/workspace-presets">GitHub</a>
+      </nav>
+      <button class="theme-toggle" type="button" aria-label="Switch between light and dark mode" title="Toggle dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Free menu bar app for macOS 13+</p>
+          <h1>One hotkey.<br><span class="grad">Your whole workspace.</span></h1>
+          <p class="lead">
+            Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd>, pick <strong>Coding</strong>, <strong>Study</strong> or
+            <strong>Meetings</strong>, and your apps open, snap into place and the right Focus mode turns on.
+          </p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://github.com/vishnu-vikas-5/workspace-presets/releases/latest">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="dl-icon"><path d="M12 3.5v11.5M7 10.5l5 5 5-5M4.5 19.5h15"/></svg>
+              Download for Mac
+            </a>
+            <a class="btn btn-ghost" href="#demo">See it in action</a>
+          </div>
+          <p class="fine">Open source · No account · Works offline</p>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="picker">
+            <div class="picker-title">Choose a workspace</div>
+            <div class="picker-row is-active"><span class="num">1</span><span class="pname">Coding</span><span class="psub">VS Code, Terminal, Safari · Work</span></div>
+            <div class="picker-row"><span class="num">2</span><span class="pname">Study</span><span class="psub">Notes, Safari · Reading</span></div>
+            <div class="picker-row"><span class="num">3</span><span class="pname">Meetings</span><span class="psub">Zoom, Notes · Do Not Disturb</span></div>
+          </div>
+          <div class="glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <h2 id="features-title" class="section-title">Three things, in one keypress</h2>
+        <p class="section-sub">Every preset is a short list: which apps, where their windows go, and which Focus to use.</p>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><path d="M17.5 14v7M14 17.5h7"/></svg>
+            </div>
+            <h3>Launches your apps</h3>
+            <p>Opens every app in the preset, or reuses it if it's already running. Add fallbacks, like Xcode when VS Code isn't installed.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M10 4v16M10 12h11.5"/></svg>
+            </div>
+            <h3>Snaps windows into place</h3>
+            <p>Left or right half, thirds, two thirds or full screen, on whichever display your pointer is on. Built on the macOS Accessibility API.</p>
+          </article>
+          <article class="feature">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
+            </div>
+            <h3>Turns on the right Focus</h3>
+            <p>Work for coding, Reading for study, Do Not Disturb for meetings. Each preset runs a Shortcut, so any Focus mode you have works.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Demo -->
+    <section class="demo" id="demo" aria-labelledby="demo-title">
+      <div class="container">
+        <h2 id="demo-title" class="section-title">Try it here</h2>
+        <p class="section-sub">Pick a preset, or press <kbd>1</kbd>, <kbd>2</kbd> or <kbd>3</kbd>, and watch the desktop rearrange.</p>
+
+        <div class="demo-tabs" role="tablist" aria-label="Presets">
+          <button role="tab" class="demo-tab" data-preset="coding" aria-selected="true"><span class="num">1</span> Coding</button>
+          <button role="tab" class="demo-tab" data-preset="study" aria-selected="false"><span class="num">2</span> Study</button>
+          <button role="tab" class="demo-tab" data-preset="meetings" aria-selected="false"><span class="num">3</span> Meetings</button>
+        </div>
+
+        <div class="mac" data-preset="coding">
+          <div class="mac-menubar">
+            <span class="mb-dot" aria-hidden="true"></span>
+            <span class="mb-app">Workspace Presets</span>
+            <span class="mb-right">
+              <span class="focus-pill" aria-live="polite"><span class="focus-dot"></span><span class="focus-name">Work</span></span>
+              <span class="mb-icon" aria-hidden="true">▦</span>
+            </span>
+          </div>
+          <div class="mac-desktop">
+            <div class="win w-browser" data-app="browser"><div class="win-bar"><i></i><i></i><i></i><span>Safari</span></div><div class="win-body browser-body"><div class="line w60"></div><div class="line w80"></div><div class="block"></div><div class="line w40"></div></div></div>
+            <div class="win w-editor" data-app="editor"><div class="win-bar"><i></i><i></i><i></i><span>VS Code</span></div><div class="win-body code-body"><div class="code"><b>func</b> applyPreset() {</div><div class="code ind">launch(apps)</div><div class="code ind">arrange(windows)</div><div class="code ind">turnOn(focus)</div><div class="code">}</div></div></div>
+            <div class="win w-terminal" data-app="terminal"><div class="win-bar"><i></i><i></i><i></i><span>Terminal</span></div><div class="win-body term-body"><div>$ npm run dev</div><div class="ok">ready on :3000</div><div>$ <span class="cursor"></span></div></div></div>
+            <div class="win w-notes" data-app="notes"><div class="win-bar"><i></i><i></i><i></i><span>Notes</span></div><div class="win-body notes-body"><div class="line w70 strong"></div><div class="line w90"></div><div class="line w80"></div><div class="line w60"></div><div class="line w85"></div></div></div>
+            <div class="win w-zoom" data-app="zoom"><div class="win-bar"><i></i><i></i><i></i><span>Zoom</span></div><div class="win-body zoom-body"><div class="tile"></div><div class="tile"></div><div class="tile"></div><div class="tile"></div></div></div>
+          </div>
+        </div>
+        <p class="demo-caption" aria-live="polite">Coding: Safari full screen, VS Code on the left two thirds, Terminal on the right third. Focus: Work.</p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="container narrow">
+        <h2 id="faq-title" class="section-title">FAQ</h2>
+        <details>
+          <summary>Which macOS versions does it support?</summary>
+          <p>macOS 13 Ventura and later, on Apple silicon and Intel Macs.</p>
+        </details>
+        <details>
+          <summary>Why does it need Accessibility access?</summary>
+          <p>Moving and resizing another app's windows is only possible through the macOS Accessibility API. Workspace Presets uses it for window positions and nothing else. You can turn it off any time in System Settings &gt; Privacy &amp; Security &gt; Accessibility.</p>
+        </details>
+        <details>
+          <summary>How does it switch Focus modes?</summary>
+          <p>macOS has no public Focus API, so each preset runs a Shortcut named “Focus &lt;mode&gt;”, for example “Focus Work”, that contains the Set Focus action. Making one takes about a minute, and the README walks through it.</p>
+        </details>
+        <details>
+          <summary>Can I make my own presets?</summary>
+          <p>Yes. Add, edit and delete presets in Settings, give each its own hotkey, or edit <code>presets.json</code> in <code>~/Library/Application Support/WorkspacePresets/</code> directly.</p>
+        </details>
+        <details>
+          <summary>Does it collect any data?</summary>
+          <p>No. There's no account, no analytics and no network access. Your presets stay in one JSON file on your Mac.</p>
+        </details>
+        <details>
+          <summary>Is it free?</summary>
+          <p>Yes, and the source code is on <a href="https://github.com/vishnu-vikas-5/workspace-presets">GitHub</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final-cta">
+      <div class="container final-inner">
+        <h2>Set up once. Switch in a second.</h2>
+        <a class="btn btn-primary" href="https://github.com/vishnu-vikas-5/workspace-presets/releases/latest">Download for Mac</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 Workspace Presets</span>
+      <span><a href="https://github.com/vishnu-vikas-5/workspace-presets">Source on GitHub</a> · <a href="https://github.com/vishnu-vikas-5/workspace-presets/releases">Releases</a></span>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
