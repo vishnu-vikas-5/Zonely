@@ -13,7 +13,7 @@ Press the global hotkey, pick a preset (Coding, Study, Meetings) and Workspace P
 | Folder | What it is |
 | --- | --- |
 | [`app/`](app/) | The macOS menu bar app (Swift, SwiftUI, macOS 13+). Build steps are in [`app/README.md`](app/README.md). |
-| [`web/`](web/) | The static landing page, deployed to Vercel with the root directory set to `web`. |
+| [`web/`](web/) | The static landing page, live at <https://workspace-presets.vercel.app> (Vercel, root directory `web`). |
 
 ## Download
 
