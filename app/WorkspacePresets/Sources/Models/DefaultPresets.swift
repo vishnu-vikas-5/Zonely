@@ -1,6 +1,8 @@
 import Foundation
 
 /// The presets written to presets.json on first launch.
+/// Focus names match built-in macOS Focus modes (Work, Reading, Do Not Disturb)
+/// so they work without creating custom Focus modes first.
 enum DefaultPresets {
     // Bundle identifiers used below.
     static let vsCode = "com.microsoft.VSCode"
@@ -31,7 +33,7 @@ enum DefaultPresets {
                     PresetApp(bundleID: notes, layout: .leftThird),
                     PresetApp(bundleID: safari, layout: .rightTwoThirds, fallbackBundleIDs: [chrome]),
                 ],
-                focusMode: "Study"
+                focusMode: "Reading"
             ),
             Preset(
                 name: "Meetings",
@@ -41,7 +43,7 @@ enum DefaultPresets {
                     PresetApp(bundleID: zoom, layout: .leftTwoThirds, fallbackBundleIDs: [safari, chrome]),
                     PresetApp(bundleID: notes, layout: .rightThird),
                 ],
-                focusMode: "Meetings"
+                focusMode: "Do Not Disturb"
             ),
         ]
     }
