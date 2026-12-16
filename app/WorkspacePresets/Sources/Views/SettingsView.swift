@@ -91,7 +91,7 @@ private struct GeneralTab: View {
             Section("Permissions") {
                 HStack {
                     Image(systemName: trusted ? "checkmark.circle.fill" : "exclamationmark.triangle.fill")
-                        .foregroundStyle(trusted ? .green : .orange)
+                        .foregroundStyle(trusted ? Color.green : Color.orange)
                     Text(trusted ? "Accessibility access is on." : "Accessibility access is needed to arrange windows.")
                     Spacer()
                     if !trusted {
