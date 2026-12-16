@@ -68,7 +68,7 @@ Then in Xcode:
 | Permission | Why | Where |
 | --- | --- | --- |
 | **Accessibility** | Moving and resizing other apps' windows (AXUIElement) | System Settings > Privacy & Security > Accessibility |
-| **Automation / Shortcuts** (asked by macOS the first time) | Running the Focus Shortcuts with `/usr/bin/shortcuts` | Accept the prompt |
+| **Running shortcuts** (macOS may ask the first time) | Running the Focus Shortcuts with `/usr/bin/shortcuts` | Accept the prompt |
 
 The app asks for Accessibility on first launch and shows a **Grant Accessibility
 Access…** item in its menu until it has it. Settings > General shows the status.
