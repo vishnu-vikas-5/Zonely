@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!--
+	The App Sandbox must stay OFF. A sandboxed app cannot control other apps'
+	windows through the Accessibility API, cannot run /usr/bin/shortcuts, and
+	would store presets.json inside its container instead of
+	~/Library/Application Support/WorkspacePresets/.
+	-->
+	<key>com.apple.security.app-sandbox</key>
+	<false/>
+</dict>
+</plist>
