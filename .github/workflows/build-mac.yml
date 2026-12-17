@@ -1,0 +1,82 @@
+name: Build Mac app
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - ".github/workflows/build-mac.yml"
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: app
+        run: xcodegen generate
+
+      - name: Build (universal, ad-hoc signed)
+        working-directory: app
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project WorkspacePresets.xcodeproj \
+            -scheme WorkspacePresets \
+            -configuration Release \
+            -destination 'generic/platform=macOS' \
+            -derivedDataPath build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+            CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" \
+            CODE_SIGNING_REQUIRED=NO \
+            build | tee xcodebuild.log | grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" || true
+          test -d build/Build/Products/Release/WorkspacePresets.app
+
+      - name: Zip the app
+        working-directory: app/build/Build/Products/Release
+        run: |
+          ditto -c -k --sequesterRsrc --keepParent WorkspacePresets.app "$GITHUB_WORKSPACE/WorkspacePresets.zip"
+          ls -la "$GITHUB_WORKSPACE/WorkspacePresets.zip"
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-log
+          path: app/xcodebuild.log
+          if-no-files-found: ignore
+
+      - name: Upload app
+        uses: actions/upload-artifact@v4
+        with:
+          name: WorkspacePresets
+          path: WorkspacePresets.zip
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat > notes.md <<'NOTES'
+          Workspace Presets for macOS 13 and later (Apple silicon and Intel).
+
+          **First launch:** this build isn't notarized by Apple, so macOS will warn you the first time.
+          1. Unzip `WorkspacePresets.zip` and move **WorkspacePresets.app** to Applications.
+          2. Right-click (or Control-click) the app and choose **Open**, then **Open** again.
+             On macOS 15 and later, if there's no Open button, go to System Settings > Privacy & Security and click **Open Anyway**.
+          3. Allow Accessibility access when asked (System Settings > Privacy & Security > Accessibility), so it can move windows.
+
+          Focus modes are switched through Shortcuts. See the README for the one-minute setup.
+          NOTES
+          gh release create "$GITHUB_REF_NAME" WorkspacePresets.zip \
+            --repo "$GITHUB_REPOSITORY" --title "Workspace Presets $GITHUB_REF_NAME" --notes-file notes.md \
+            || gh release upload "$GITHUB_REF_NAME" WorkspacePresets.zip --repo "$GITHUB_REPOSITORY" --clobber
