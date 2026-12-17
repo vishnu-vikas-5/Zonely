@@ -39,12 +39,12 @@ jobs:
             CODE_SIGN_IDENTITY="-" CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM="" \
             CODE_SIGNING_REQUIRED=NO \
             build | tee xcodebuild.log | grep -E "error:|warning: |BUILD (SUCCEEDED|FAILED)" || true
-          test -d build/Build/Products/Release/WorkspacePresets.app
+          test -d "build/Build/Products/Release/Workspace Presets.app"
 
       - name: Zip the app
         working-directory: app/build/Build/Products/Release
         run: |
-          ditto -c -k --sequesterRsrc --keepParent WorkspacePresets.app "$GITHUB_WORKSPACE/WorkspacePresets.zip"
+          ditto -c -k --sequesterRsrc --keepParent "Workspace Presets.app" "$GITHUB_WORKSPACE/WorkspacePresets.zip"
           ls -la "$GITHUB_WORKSPACE/WorkspacePresets.zip"
 
       - name: Upload build log
@@ -70,7 +70,7 @@ jobs:
           Workspace Presets for macOS 13 and later (Apple silicon and Intel).
 
           **First launch:** this build isn't notarized by Apple, so macOS will warn you the first time.
-          1. Unzip `WorkspacePresets.zip` and move **WorkspacePresets.app** to Applications.
+          1. Unzip `WorkspacePresets.zip` and move **Workspace Presets.app** to Applications.
           2. Right-click (or Control-click) the app and choose **Open**, then **Open** again.
              On macOS 15 and later, if there's no Open button, go to System Settings > Privacy & Security and click **Open Anyway**.
           3. Allow Accessibility access when asked (System Settings > Privacy & Security > Accessibility), so it can move windows.
