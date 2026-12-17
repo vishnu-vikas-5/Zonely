@@ -17,4 +17,4 @@ Press the global hotkey, pick a preset (Coding, Study, Meetings) and Workspace P
 
 ## Download
 
-Builds are published on the [Releases page](https://github.com/vishnu-vikas-5/workspace-presets/releases).
+Builds are published on the [Releases page](https://github.com/vishnu-vikas-5/Zonely/releases).

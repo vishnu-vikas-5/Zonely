@@ -159,4 +159,4 @@ To publish a build for the landing page's **Download for Mac** button:
 1. Product > Archive, then **Distribute App > Developer ID** (needs a paid Apple
    Developer account to notarize) or **Copy App** for an unsigned build.
 2. Zip the `.app` and attach it to a new release at
-   <https://github.com/vishnu-vikas-5/workspace-presets/releases/new>.
+   <https://github.com/vishnu-vikas-5/Zonely/releases/new>.
