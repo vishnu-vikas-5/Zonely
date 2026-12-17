@@ -2,6 +2,8 @@
 
 One hotkey, and your Mac is set up for the task at hand.
 
+**Live site:** [workspace-presets.vercel.app](https://workspace-presets.vercel.app)
+
 Press the global hotkey, pick a preset (Coding, Study, Meetings) and Workspace Presets:
 
 1. launches the apps in the preset,
