@@ -17,7 +17,7 @@ final class PresetStore: ObservableObject {
         load()
     }
 
-    static var defaultFileURL: URL {
+    nonisolated static var defaultFileURL: URL {
         let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         return base
             .appendingPathComponent("WorkspacePresets", isDirectory: true)
